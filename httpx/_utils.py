@@ -77,6 +77,8 @@ def get_environment_proxies() -> dict[str, str | None]:
 
 
 def to_bytes(value: str | bytes, encoding: str = "utf-8") -> bytes:
+    if value is None:
+        return b""
     return value.encode(encoding) if isinstance(value, str) else value
 
 
